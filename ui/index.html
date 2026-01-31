@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z-Recycler | Rusty Waste Processor</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="app" style="display: none;">
+        <div class="recycler-container">
+            <!-- Header -->
+            <header class="recycler-header">
+                <div class="header-left">
+                    <i class="fa-solid fa-recycle header-icon"></i>
+                    <div class="header-text">
+                        <h1>WASTE RECYCLER</h1>
+                        <p class="header-subtitle">SCRAP PROCESSING UNIT</p>
+                    </div>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>OPERATIONAL</span>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="recycler-main">
+                <!-- Item Selection -->
+                <section class="items-section">
+                    <div class="section-header">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <h2>SELECT WASTE MATERIAL</h2>
+                    </div>
+                    <div id="items-grid" class="items-grid">
+                        <!-- Items populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Processing Panel -->
+                <aside class="processing-panel">
+                    <div id="no-selection" class="no-selection">
+                        <i class="fa-solid fa-hand-pointer"></i>
+                        <p>SELECT AN ITEM</p>
+                        <span>Choose waste materials to process</span>
+                    </div>
+
+                    <div id="selection-panel" class="selection-details" style="display: none;">
+                        <div class="item-preview">
+                            <div class="preview-icon">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </div>
+                            <div class="item-info">
+                                <h3 id="selected-item-name">Item Name</h3>
+                                <span id="selected-item-count" class="item-count">Available: 0</span>
+                            </div>
+                        </div>
+
+                        <div class="amount-selector">
+                            <label>PROCESSING AMOUNT</label>
+                            <div class="amount-controls">
+                                <button id="decrease-btn" class="amount-btn">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                                <input type="number" id="amount-input" value="1" min="1" max="10" readonly>
+                                <button id="increase-btn" class="amount-btn">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                            <span id="amount-range" class="amount-hint">Range: 1-10</span>
+                        </div>
+
+                        <div class="rewards-preview">
+                            <h4><i class="fa-solid fa-coins"></i> ESTIMATED REWARDS</h4>
+                            <div id="rewards-list" class="rewards-list">
+                                <!-- Rewards populated by JS -->
+                            </div>
+                        </div>
+
+                        <button id="process-btn" class="process-btn">
+                            <i class="fa-solid fa-gears"></i>
+                            <span>PROCESS WASTE</span>
+                        </button>
+                    </div>
+                </aside>
+            </main>
+
+            <!-- Footer -->
+            <footer class="recycler-footer">
+                <span class="footer-hint"><kbd>ESC</kbd> CLOSE INTERFACE</span>
+                <span class="footer-warning"><i class="fa-solid fa-triangle-exclamation"></i> PROCESSING IS
+                    IRREVERSIBLE</span>
+            </footer>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
